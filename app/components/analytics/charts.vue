@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-4 rounded-2xl border bg-card p-4 md:p-8">
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-4 md:items-stretch">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-5 md:items-stretch">
       <div class="card flex flex-col gap-4 md:col-span-3">
         <h4>
           Page Views Over Time
@@ -10,7 +10,7 @@
         <AnalyticsLineChart v-else :chart-data="pageViewsChartData" />
       </div>
 
-      <div class="card flex flex-col gap-4 md:col-span-1">
+      <div class="card flex flex-col gap-4 md:col-span-2">
         <h4>
           Clicks by Link
         </h4>

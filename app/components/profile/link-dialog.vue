@@ -12,31 +12,43 @@
       </div>
 
       <div class="flex flex-col gap-2">
+        <span class="text-sm font-medium">Image</span>
         <div class="flex items-center gap-2">
-          <img v-if="selectedAsset" :src="selectedAsset.url" alt="Selected link" class="size-10 shrink-0 rounded-full object-cover">
+          <img v-if="selectedAsset" :src="selectedAsset.url" alt="Selected link" class="size-14 shrink-0 rounded-lg object-cover">
+          <div v-else class="flex size-14 shrink-0 items-center justify-center rounded-lg bg-muted">
+            <icon name="mdi:image-off-outline" size="20" class="text-caption" />
+          </div>
+          <p class="text-caption">
+            {{ selectedAsset ? "Selected image." : "No image selected." }}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
           <button type="button" class="btn-ghost" :disabled="!showAssetPicker && !userStore.assets.length" @click="toggleAssetPicker">
-            <icon :name="selectedAsset ? 'mdi:image-edit-outline' : 'mdi:image-plus-outline'" size="20" />
-            <span>{{ selectedAsset ? "Change image" : "Add image" }}</span>
+            <icon :name="showAssetPicker ? 'mdi:close' : 'mdi:image-multiple-outline'" size="20" />
+            <span>{{ showAssetPicker ? "Close Library" : "Pick from Library" }}</span>
           </button>
-          <button v-if="selectedAsset" type="button" class="btn-ghost p-0! text-xs" @click="removeAsset">
-            Remove
+          <button v-if="selectedAsset" type="button" class="btn-ghost" @click="removeAsset">
+            <icon name="mdi:image-remove-outline" size="20" />
+            <span>Clear</span>
           </button>
         </div>
 
-        <template v-if="showAssetPicker">
-          <div class="scroll-area flex max-h-32 flex-wrap gap-2 overflow-y-auto pr-1">
-            <button
-              v-for="asset in userStore.assets" :key="asset.id"
-              type="button" class="group relative size-10 shrink-0 overflow-hidden rounded-full border-2 transition-all"
-              :class="selectedAsset?.id === asset.id ? 'border-primary!' : 'border-transparent! hover:border-muted-foreground!'" @click="selectAsset(asset)"
-            >
-              <img :src="asset.url" :alt="asset.label ?? 'Asset'" class="size-full object-cover">
-              <div v-if="selectedAsset?.id === asset.id" class="absolute inset-0 flex items-center justify-center bg-primary/30">
-                <icon name="mdi:check" size="15" class="text-primary-foreground" />
-              </div>
-            </button>
-          </div>
-        </template>
+        <div v-if="showAssetPicker" class="scroll-area flex max-h-40 flex-wrap gap-2 overflow-y-auto pr-1">
+          <Loading v-if="userStore.loading && !userStore.assets.length" />
+          <Empty v-else-if="!userStore.assets.length" message="No images uploaded yet." icon-name="mdi:image-off-outline" />
+          <button
+            v-for="asset in userStore.assets" :key="asset.id"
+            type="button" class="group relative size-14 shrink-0 overflow-hidden rounded-lg border-2 transition-all"
+            :class="selectedAsset?.id === asset.id ? 'border-primary' : 'border-transparent hover:border-muted-foreground'"
+            @click="selectAsset(asset)"
+          >
+            <img :src="asset.url" :alt="asset.label ?? 'Asset'" class="size-full object-cover">
+            <div v-if="selectedAsset?.id === asset.id" class="absolute inset-0 flex items-center justify-center bg-primary/30">
+              <icon name="mdi:check" size="15" class="text-primary-foreground" />
+            </div>
+          </button>
+        </div>
       </div>
 
       <footer class="flex flex-row items-center justify-end">
