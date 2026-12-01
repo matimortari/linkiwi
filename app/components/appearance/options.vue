@@ -34,6 +34,7 @@ const { user } = storeToRefs(userStore)
 const activeTab = ref("base")
 const preferences = ref<UserPreferences>({ ...DEFAULT_PREFERENCES })
 const localPreferences = useState<UserPreferences | null>("localPreferences", () => null)
+const pendingThemeTitle = useState<string | null>("pendingThemeTitle", () => null)
 const saveAction = useActionIcon("mdi:content-save-check")
 const openTooltipKey = ref<string | null>(null)
 const openTooltipEl = ref<HTMLElement | null>(null)
@@ -66,7 +67,12 @@ function handleTabClick(value: string, event: MouseEvent) {
 }
 
 async function handleUpdatePreferences() {
-  await userStore.updatePreferences(preferences.value)
+  const theme = pendingThemeTitle.value ? THEMES.find(t => t.title === pendingThemeTitle.value) : null
+  const nextPreferences = theme ? { ...preferences.value, ...theme.preferences } : { ...preferences.value }
+  await userStore.updatePreferences(nextPreferences)
+  preferences.value = { ...nextPreferences }
+  localPreferences.value = { ...nextPreferences }
+  pendingThemeTitle.value = null
   saveAction.triggerSuccess()
 }
 

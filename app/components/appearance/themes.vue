@@ -51,6 +51,7 @@
 const userStore = useUserStore()
 const { user } = storeToRefs(userStore)
 const preferences = computed(() => user.value?.preferences ?? DEFAULT_PREFERENCES)
+const localPreferences = useState<UserPreferences | null>("localPreferences", () => null)
 const saveAction = useActionIcon("mdi:content-save-check")
 const pendingThemeTitle = useState<string | null>("pendingThemeTitle", () => null)
 const savedThemeTitle = computed(() => THEMES.find(theme => Object.entries(theme.preferences).every(([key, value]) => preferences.value[key as keyof UserPreferences] === value))?.title ?? "")
@@ -64,7 +65,9 @@ async function handleSaveTheme() {
     return
   }
 
-  await userStore.updatePreferences({ ...preferences.value, ...theme.preferences })
+  const nextPreferences = { ...preferences.value, ...theme.preferences }
+  await userStore.updatePreferences(nextPreferences)
+  localPreferences.value = { ...nextPreferences }
   saveAction.triggerSuccess()
 }
 
