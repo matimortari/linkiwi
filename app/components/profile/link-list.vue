@@ -4,109 +4,120 @@
   <template v-else>
     <Empty v-if="!mainItems.length" message="Customize your profile by adding links and content." icon-name="mdi:shape" />
 
-    <VueDraggable
-      v-else v-model="orderedItems"
-      tag="ul" class="flex flex-col gap-2"
-      handle=".drag-handle" :animation="150"
-      @end="reorderItems"
-    >
-      <li v-for="item in orderedItems" :key="item.id">
-        <div v-if="item.type === 'DIVIDER'" class="card navigation-group justify-between py-2!" :class="{ 'opacity-50': !item.isVisible }">
-          <div class="navigation-group">
-            <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
-              <icon name="mdi:drag-vertical" size="25" class="text-muted" />
-            </button>
-            <icon name="mdi:minus" size="20" class="text-muted-foreground" />
-            <span class="text-xs text-muted-foreground italic">Divider</span>
-          </div>
-          <ProfileItemRowActions
-            :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
-            :show-edit="false" @toggle="toggleItemVisibility(item.id, item.isVisible)"
-            @pin="togglePin(item.id, item.isPinned)" @schedule="openSchedule(item)"
-            @delete="handleDelete(item.id)"
-          />
-        </div>
-
-        <div v-else-if="item.type === 'LINK' && item.link" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
-          <div class="flex items-center justify-between">
-            <div class="navigation-group min-w-0">
-              <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
-                <icon name="mdi:drag-vertical" size="25" class="text-muted" />
-              </button>
-              <img v-if="item.link.imageUrl" :src="item.link.imageUrl" :alt="item.link.label" class="size-6 shrink-0 rounded-full object-cover">
-              <icon v-else name="mdi:link-variant" size="20" class="shrink-0 text-muted-foreground" />
-              <span class="truncate text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">{{ item.link.label }}</span>
+    <div v-else class="flex flex-col gap-4">
+      <section
+        v-for="group in groups" v-show="group.items.value.length"
+        :key="group.key" class="flex flex-col gap-2"
+        :class="{ 'border-b pb-4': group.key === 'pinned' }"
+      >
+        <p v-if="group.key === 'pinned'" class="px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          Pinned
+        </p>
+        <VueDraggable
+          v-model="group.items.value"
+          tag="ul" class="flex flex-col gap-2"
+          handle=".drag-handle" :animation="150"
+          @end="reorderItems"
+        >
+          <li v-for="item in group.items.value" :key="item.id">
+            <div v-if="item.type === 'DIVIDER'" class="card navigation-group justify-between py-2!" :class="{ 'opacity-50': !item.isVisible }">
+              <div class="navigation-group">
+                <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                  <icon name="mdi:drag-vertical" size="25" class="text-muted" />
+                </button>
+                <icon name="mdi:minus" size="20" class="text-muted-foreground" />
+                <span class="text-xs text-muted-foreground italic">Divider</span>
+              </div>
+              <ProfileItemRowActions
+                :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
+                :show-edit="false" @toggle="toggleItemVisibility(item.id, item.isVisible)"
+                @pin="togglePin(item.id, item.isPinned)" @schedule="openSchedule(item)"
+                @delete="handleDelete(item.id)"
+              />
             </div>
-            <ProfileItemRowActions
-              :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
-              @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
-              @schedule="openSchedule(item)" @edit="handleEdit(item)"
-              @delete="handleDelete(item.id)"
-            />
-          </div>
-          <nuxt-link :to="item.link.url" class="truncate pl-8 text-xs text-muted-foreground hover:underline" target="_blank">
-            {{ item.link.url }}
-          </nuxt-link>
-        </div>
 
-        <div v-else-if="item.type === 'WIDGET' && item.widget" class="card flex flex-col gap-0.5" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
-          <div class="flex items-center justify-between">
-            <div class="navigation-group min-w-0">
-              <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
-                <icon name="mdi:drag-vertical" size="25" class="text-muted" />
-              </button>
-              <icon :name="WIDGET_ICONS[item.widget.type]" size="20" class="shrink-0 text-muted-foreground" />
-              <span class="truncate text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">{{ WIDGET_LABELS[item.widget.type] }}</span>
+            <div v-else-if="item.type === 'LINK' && item.link" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
+              <div class="flex items-center justify-between">
+                <div class="navigation-group min-w-0">
+                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                    <icon name="mdi:drag-vertical" size="25" class="text-muted" />
+                  </button>
+                  <img v-if="item.link.imageUrl" :src="item.link.imageUrl" :alt="item.link.label" class="size-6 shrink-0 rounded-full object-cover">
+                  <icon v-else name="mdi:link-variant" size="20" class="shrink-0 text-muted-foreground" />
+                  <span class="truncate text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">{{ item.link.label }}</span>
+                </div>
+                <ProfileItemRowActions
+                  :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
+                  @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
+                  @schedule="openSchedule(item)" @edit="handleEdit(item)"
+                  @delete="handleDelete(item.id)"
+                />
+              </div>
+              <nuxt-link :to="item.link.url" class="truncate pl-8 text-xs text-muted-foreground hover:underline" target="_blank">
+                {{ item.link.url }}
+              </nuxt-link>
             </div>
-            <ProfileItemRowActions
-              :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
-              @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
-              @schedule="openSchedule(item)" @edit="handleEdit(item)"
-              @delete="handleDelete(item.id)"
-            />
-          </div>
-          <span class="truncate pl-8 text-xs text-muted-foreground">{{ item.widget.handle }}</span>
-        </div>
 
-        <div v-else-if="item.type === 'PHOTO_GRID'" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
-          <div class="flex items-center justify-between">
-            <div class="navigation-group min-w-0">
-              <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
-                <icon name="mdi:drag-vertical" size="25" class="text-muted" />
-              </button>
-              <icon name="mdi:image-multiple-outline" size="20" class="shrink-0 text-muted-foreground" />
-              <span class="text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">Photo Grid</span>
+            <div v-else-if="item.type === 'WIDGET' && item.widget" class="card flex flex-col gap-0.5" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
+              <div class="flex items-center justify-between">
+                <div class="navigation-group min-w-0">
+                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                    <icon name="mdi:drag-vertical" size="25" class="text-muted" />
+                  </button>
+                  <icon :name="WIDGET_ICONS[item.widget.type]" size="20" class="shrink-0 text-muted-foreground" />
+                  <span class="truncate text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">{{ WIDGET_LABELS[item.widget.type] }}</span>
+                </div>
+                <ProfileItemRowActions
+                  :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
+                  @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
+                  @schedule="openSchedule(item)" @edit="handleEdit(item)"
+                  @delete="handleDelete(item.id)"
+                />
+              </div>
+              <span class="truncate pl-8 text-xs text-muted-foreground">{{ item.widget.handle }}</span>
             </div>
-            <ProfileItemRowActions
-              :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
-              @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
-              @schedule="openSchedule(item)" @edit="handleEdit(item)"
-              @delete="handleDelete(item.id)"
-            />
-          </div>
-          <span class="truncate pl-8 text-xs text-muted-foreground">{{ getPhotoGridLabel(item) }}</span>
-        </div>
 
-        <div v-else-if="item.type === 'LOCATION' && item.location" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
-          <div class="flex items-center justify-between">
-            <div class="navigation-group min-w-0">
-              <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
-                <icon name="mdi:drag-vertical" size="25" class="text-muted" />
-              </button>
-              <icon name="mdi:map-marker-outline" size="20" class="shrink-0 text-muted-foreground" />
-              <span class="truncate text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">{{ item.location.label || "Location" }}</span>
+            <div v-else-if="item.type === 'PHOTO_GRID'" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
+              <div class="flex items-center justify-between">
+                <div class="navigation-group min-w-0">
+                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                    <icon name="mdi:drag-vertical" size="25" class="text-muted" />
+                  </button>
+                  <icon name="mdi:image-multiple-outline" size="20" class="shrink-0 text-muted-foreground" />
+                  <span class="text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">Photo Grid</span>
+                </div>
+                <ProfileItemRowActions
+                  :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
+                  @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
+                  @schedule="openSchedule(item)" @edit="handleEdit(item)"
+                  @delete="handleDelete(item.id)"
+                />
+              </div>
+              <span class="truncate pl-8 text-xs text-muted-foreground">{{ getPhotoGridLabel(item) }}</span>
             </div>
-            <ProfileItemRowActions
-              :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
-              @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
-              @schedule="openSchedule(item)" @edit="handleEdit(item)"
-              @delete="handleDelete(item.id)"
-            />
-          </div>
-          <span class="truncate pl-8 text-xs text-muted-foreground">{{ item.location.lat.toFixed(4) }}, {{ item.location.lng.toFixed(4) }}</span>
-        </div>
-      </li>
-    </VueDraggable>
+
+            <div v-else-if="item.type === 'LOCATION' && item.location" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
+              <div class="flex items-center justify-between">
+                <div class="navigation-group min-w-0">
+                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                    <icon name="mdi:drag-vertical" size="25" class="text-muted" />
+                  </button>
+                  <icon name="mdi:map-marker-outline" size="20" class="shrink-0 text-muted-foreground" />
+                  <span class="truncate text-sm font-semibold" :class="{ 'text-muted-foreground': !item.isVisible }">{{ item.location.label || "Location" }}</span>
+                </div>
+                <ProfileItemRowActions
+                  :item="item" :is-scheduled="!!(item.scheduledStart || item.scheduledEnd)"
+                  @toggle="toggleItemVisibility(item.id, item.isVisible)" @pin="togglePin(item.id, item.isPinned)"
+                  @schedule="openSchedule(item)" @edit="handleEdit(item)"
+                  @delete="handleDelete(item.id)"
+                />
+              </div>
+              <span class="truncate pl-8 text-xs text-muted-foreground">{{ item.location.lat.toFixed(4) }}, {{ item.location.lng.toFixed(4) }}</span>
+            </div>
+          </li>
+        </VueDraggable>
+      </section>
+    </div>
 
     <div v-if="isPicking" class="flex flex-col gap-2 rounded-2xl border bg-card p-4 md:p-8">
       <p class="text-sm font-medium">
@@ -153,15 +164,15 @@ const { dialog, confirm } = useUI()
 const isPicking = ref(false)
 const isScheduleDialogOpen = ref(false)
 const schedulingItem = ref<ProfileItem | null>(null)
-const orderedItems = ref<ProfileItem[]>([])
-
+const orderedPinned = ref<ProfileItem[]>([])
+const orderedOthers = ref<ProfileItem[]>([])
+const groups = [{ key: "pinned", items: orderedPinned }, { key: "others", items: orderedOthers }]
 const mainItems = computed<ProfileItem[]>(() => (profileItemsStore.items || []).filter((item: ProfileItem) => item.type !== "ICON").sort((a, b) => {
   if (a.isPinned !== b.isPinned) {
     return a.isPinned ? -1 : 1
   }
   return a.order - b.order
 }))
-
 function getPhotoGridLabel(item: ProfileItem) {
   const count = item.photoGrid?.photos?.length ?? 0
   return count === 1 ? "1 photo" : `${count} photos`
@@ -216,7 +227,7 @@ function handleEdit(item: ProfileItem) {
 }
 
 async function reorderItems() {
-  const updates = orderedItems.value.map((item, index) => ({ id: item.id, order: index })).filter(({ id, order }) => mainItems.value.find(i => i.id === id)?.order !== order)
+  const updates = [...orderedPinned.value, ...orderedOthers.value].map((item, index) => ({ id: item.id, order: index })).filter(({ id, order }) => mainItems.value.find(i => i.id === id)?.order !== order)
   if (!updates.length) {
     return
   }
@@ -226,7 +237,7 @@ async function reorderItems() {
     profileItemsStore.items.sort((a, b) => a.order - b.order)
   }
   else {
-    orderedItems.value = [...mainItems.value]
+    syncOrderedItems(mainItems.value)
     await profileItemsStore.getItems()
   }
 }
@@ -257,7 +268,12 @@ async function handleDelete(id: string) {
 }
 
 // Keep local ordered list in sync with main items
-watch(() => mainItems.value, newItems => orderedItems.value = [...newItems], { immediate: true, deep: true })
+function syncOrderedItems(items: ProfileItem[]) {
+  orderedPinned.value = items.filter(item => item.isPinned)
+  orderedOthers.value = items.filter(item => !item.isPinned)
+}
+
+watch(() => mainItems.value, syncOrderedItems, { immediate: true, deep: true })
 
 // Fetch assets when entering the picker
 watch(isPicking, async (picking) => {

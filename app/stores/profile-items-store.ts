@@ -41,15 +41,24 @@ export const useProfileItemsStore = defineStore("profile-items", () => {
   }
 
   async function updateItem(id: string, data: UpdateProfileItemInput) {
+    const item = items.value.find(i => i.id === id)
+    const snapshot = item ? { ...item } : null
+    if (item) {
+      Object.assign(item, data)
+    }
+
     try {
       const res = await $fetch<{ updatedItem: ProfileItem }>(`/api/items/${id}`, { method: "PUT", body: data, credentials: "include" })
-      const index = items.value.findIndex(item => item.id === id)
-      if (index !== -1) {
-        items.value[index] = res.updatedItem
+      const current = items.value.find(i => i.id === id)
+      if (current && Object.entries(data).every(([key, value]) => toRaw((current as Record<string, unknown>)[key]) === toRaw(value))) {
+        Object.assign(current, res.updatedItem)
       }
       return res
     }
     catch (err: unknown) {
+      if (item && snapshot) {
+        Object.assign(item, snapshot)
+      }
       const message = getErrorMessage(err, "Failed to update profile item")
       toast.error(message)
       console.error("updateItem error:", err)
