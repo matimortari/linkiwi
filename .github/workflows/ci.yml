@@ -15,11 +15,8 @@ jobs:
     runs-on: ubuntu-24.04
 
     env:
-      NODE_ENV: test
-      NUXT_PUBLIC_BASE_URL: http://localhost:3000
-      NUXT_APP_SECRET: ci-session-password-at-least-32-characters
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ci?schema=public
-      REDIS_URL: redis://localhost:6379
+      WINDKEEP_TOKEN: ${{ secrets.WINDKEEP_TOKEN }}
+      WINDKEEP_PROJECT_ID: ${{ secrets.WINDKEEP_PROJECT_ID }}
 
     steps:
       - uses: actions/checkout@v5
@@ -28,19 +25,24 @@ jobs:
         with:
           bun-version: 1.3.14
 
+      - name: Install WindKeep CLI
+        run: |
+          curl -fsSL https://windkeep.up.railway.app/install/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: windkeep run -e staging bun install --frozen-lockfile
 
       - name: Lint
-        run: bun run lint
+        run: windkeep run -e staging bun run lint
 
       - name: Typecheck
-        run: bun run typecheck
+        run: windkeep run -e staging bun run typecheck
 
       - name: Test
-        run: bun run test
+        run: windkeep run -e staging bun run test
 
       - name: Build
-        run: bun run build
+        run: windkeep run -e staging bun run build
         env:
           NODE_ENV: production
