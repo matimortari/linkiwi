@@ -34,7 +34,6 @@ const { user } = storeToRefs(userStore)
 const activeTab = ref("base")
 const preferences = ref<UserPreferences>({ ...DEFAULT_PREFERENCES })
 const localPreferences = useState<UserPreferences | null>("localPreferences", () => null)
-const pendingThemeTitle = useState<string | null>("pendingThemeTitle", () => null)
 const saveAction = useActionIcon("mdi:content-save-check")
 const openTooltipKey = ref<string | null>(null)
 const openTooltipEl = ref<HTMLElement | null>(null)
@@ -67,12 +66,10 @@ function handleTabClick(value: string, event: MouseEvent) {
 }
 
 async function handleUpdatePreferences() {
-  const theme = pendingThemeTitle.value ? THEMES.find(t => t.title === pendingThemeTitle.value) : null
-  const nextPreferences = theme ? { ...preferences.value, ...theme.preferences } : { ...preferences.value }
+  const nextPreferences = { ...preferences.value }
   await userStore.updatePreferences(nextPreferences)
   preferences.value = { ...nextPreferences }
   localPreferences.value = { ...nextPreferences }
-  pendingThemeTitle.value = null
   saveAction.triggerSuccess()
 }
 
@@ -84,5 +81,20 @@ watch(() => user.value?.preferences, (newPrefs) => {
 }, { immediate: true, deep: true })
 
 // Sync local changes to parent's localPreferences for live preview
-watch(preferences, newPrefs => localPreferences.value = { ...newPrefs }, { deep: true })
+watch(preferences, (newPrefs) => {
+  if (JSON.stringify(newPrefs) !== JSON.stringify(localPreferences.value)) {
+    localPreferences.value = { ...newPrefs }
+  }
+}, { deep: true })
+
+// Pick up drafts coming from elsewhere (e.g. theme selection) so Save persists them
+watch(localPreferences, (draft) => {
+  if (draft && JSON.stringify(draft) !== JSON.stringify(preferences.value)) {
+    preferences.value = { ...draft }
+  }
+}, { deep: true })
+
+// Drop any unsaved draft when entering/leaving the page
+localPreferences.value = null
+onBeforeUnmount(() => localPreferences.value = null)
 </script>

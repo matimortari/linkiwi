@@ -18,8 +18,7 @@
           :aria-label="`Select ${theme.title} theme`" :aria-pressed="selectedTheme === theme.title"
           class="relative flex aspect-3/4 w-full flex-col items-center gap-4 overflow-hidden rounded-2xl border p-4 transition-all"
           :class="selectedTheme === theme.title ? 'border-secondary ring-2 ring-secondary/50' : 'opacity-80 hover:border-secondary/50 hover:opacity-100'"
-          :style="themeStyles[index]?.backgroundStyle.value ?? {}"
-          @click="selectedTheme = theme.title"
+          :style="themeStyles[index]?.backgroundStyle.value ?? {}" @click="selectTheme(theme.title)"
         >
           <span
             class="mt-1 size-10 shrink-0 border-2"
@@ -53,11 +52,18 @@ const { user } = storeToRefs(userStore)
 const preferences = computed(() => user.value?.preferences ?? DEFAULT_PREFERENCES)
 const localPreferences = useState<UserPreferences | null>("localPreferences", () => null)
 const saveAction = useActionIcon("mdi:content-save-check")
-const pendingThemeTitle = useState<string | null>("pendingThemeTitle", () => null)
 const savedThemeTitle = computed(() => THEMES.find(theme => Object.entries(theme.preferences).every(([key, value]) => preferences.value[key as keyof UserPreferences] === value))?.title ?? "")
 const selectedTheme = ref(savedThemeTitle.value)
 const hasPendingChanges = computed(() => selectedTheme.value !== savedThemeTitle.value)
 const themeStyles = THEMES.map(theme => useDynamicStyles(ref(theme.preferences)))
+
+function selectTheme(title: string) {
+  selectedTheme.value = title
+  const theme = THEMES.find(t => t.title === title)
+  if (theme) {
+    localPreferences.value = { ...(localPreferences.value ?? preferences.value), ...theme.preferences }
+  }
+}
 
 async function handleSaveTheme() {
   const theme = THEMES.find(t => t.title === selectedTheme.value)
@@ -65,7 +71,7 @@ async function handleSaveTheme() {
     return
   }
 
-  const nextPreferences = { ...preferences.value, ...theme.preferences }
+  const nextPreferences = { ...(localPreferences.value ?? preferences.value), ...theme.preferences }
   await userStore.updatePreferences(nextPreferences)
   localPreferences.value = { ...nextPreferences }
   saveAction.triggerSuccess()
@@ -73,9 +79,4 @@ async function handleSaveTheme() {
 
 // Select the theme that matches current preferences
 watch(savedThemeTitle, title => selectedTheme.value = title)
-
-// Track an unsaved theme selection as pending
-watch([selectedTheme, savedThemeTitle], ([selected, saved]) => pendingThemeTitle.value = selected !== saved ? selected : null, { immediate: true })
-
-onBeforeUnmount(() => pendingThemeTitle.value = null)
 </script>

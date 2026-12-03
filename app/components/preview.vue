@@ -135,25 +135,12 @@ const { user, preferences: storePreferences } = storeToRefs(useUserStore())
 const { items } = storeToRefs(useProfileItemsStore())
 const { preview } = useUI()
 const localPreferences = useState<UserPreferences | null>("localPreferences", () => null)
-const pendingThemeTitle = useState<string | null>("pendingThemeTitle", () => null)
 const isScrolled = ref(false)
 const showMobileToggle = computed(() => preview.isOpen() || isScrolled.value)
-
-const preferences = computed(() => {
-  const base = localPreferences.value || storePreferences.value
-  if (!pendingThemeTitle.value) {
-    return base
-  }
-
-  const theme = THEMES.find(t => t.title === pendingThemeTitle.value)
-  return theme ? { ...base, ...theme.preferences } : base
-})
-
+const preferences = computed(() => localPreferences.value || storePreferences.value)
 const { profilePictureStyle, slugStyle, descriptionStyle, linkStyle, linkInnerStyle } = useDynamicStyles(computed(() => preferences.value))
 const { backgroundStyle, dividerStyle } = useDynamicStyles(preferences)
-
-const visibleIcons = computed(() => (items.value ?? []).filter(item => item.type === "ICON" && item.isVisible !== false))
-
+const visibleIcons = computed(() => (items.value ?? []).filter(item => item.type === "ICON" && item.isVisible !== false).sort((a, b) => a.order - b.order))
 const visiblePreviewItems = computed(() => (items.value ?? []).filter(item => item.type !== "ICON" && item.isVisible !== false).sort((a, b) => {
   if (a.isPinned !== b.isPinned) {
     return a.isPinned ? -1 : 1
