@@ -31,7 +31,7 @@ export default defineNuxtConfig({
   vite: {
     server: {
       allowedHosts: [new URL(process.env.NUXT_PUBLIC_BASE_URL!).hostname],
-      hmr: {
+      ws: {
         protocol: "wss",
         host: new URL(process.env.NUXT_PUBLIC_BASE_URL!).hostname,
         port: Number(new URL(process.env.NUXT_PUBLIC_BASE_URL!).port),
