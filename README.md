@@ -3,6 +3,7 @@
     <img src="public/banner.png" alt="LinKiwi" width="100%"/>
 </h1>
 
+[![CI](https://github.com/matimortari/linkiwi/actions/workflows/ci.yml/badge.svg)](https://github.com/matimortari/linkiwi/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=matimortari_linkiwi&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=matimortari_linkiwi)
 [![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=matimortari_linkiwi&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=matimortari_linkiwi)
 [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=matimortari_linkiwi&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=matimortari_linkiwi)
