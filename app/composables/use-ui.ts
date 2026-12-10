@@ -1,4 +1,6 @@
 let toastIdCounter = 0
+let toastsPaused = false
+const toastTimers = new Map<string, { handle?: ReturnType<typeof setTimeout>, remaining: number, startedAt: number }>()
 let resolveConfirmation: ((value: boolean) => void) | null = null
 
 export function useUI() {
@@ -52,7 +54,10 @@ export function useUI() {
       const id = `toast-${++toastIdCounter}`
       state.value.toasts.push({ id, message, type, duration })
       if (duration > 0) {
-        setTimeout(toast.dismiss, duration, id)
+        toastTimers.set(id, { remaining: duration, startedAt: 0 })
+        if (!toastsPaused) {
+          startTimer(id)
+        }
       }
       return id
     },
@@ -61,11 +66,42 @@ export function useUI() {
     warning: (message: string, duration = 6000) => toast.show(message, "warning", duration),
     info: (message: string, duration = 5000) => toast.show(message, "info", duration),
     dismiss(id: string) {
+      clearTimeout(toastTimers.get(id)?.handle)
+      toastTimers.delete(id)
       state.value.toasts = state.value.toasts.filter(t => t.id !== id)
     },
     clear() {
+      toastTimers.forEach(timer => clearTimeout(timer.handle))
+      toastTimers.clear()
       state.value.toasts = []
     },
+    pause() {
+      toastsPaused = true
+      const now = Date.now()
+      toastTimers.forEach((timer) => {
+        if (timer.handle) {
+          clearTimeout(timer.handle)
+          timer.handle = undefined
+          timer.remaining = Math.max(0, timer.remaining - (now - timer.startedAt))
+        }
+      })
+    },
+    resume() {
+      toastsPaused = false
+      toastTimers.forEach((timer, id) => {
+        if (!timer.handle) {
+          startTimer(id)
+        }
+      })
+    },
+  }
+
+  function startTimer(id: string) {
+    const timer = toastTimers.get(id)
+    if (timer) {
+      timer.startedAt = Date.now()
+      timer.handle = setTimeout(toast.dismiss, timer.remaining, id)
+    }
   }
 
   function confirm(options: ConfirmOptions): Promise<boolean> {
