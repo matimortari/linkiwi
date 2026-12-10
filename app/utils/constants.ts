@@ -199,13 +199,6 @@ export const TOAST_TEXT: { danger: string, success: string, warning: string, inf
   info: "text-info",
 }
 
-export const TOAST_BG: { danger: string, success: string, warning: string, info: string } = {
-  danger: "bg-danger",
-  success: "bg-success",
-  warning: "bg-warning",
-  info: "bg-info",
-}
-
 // OAuth providers
 export const OAUTH_PROVIDERS: { name: string, label: string, icon: string }[] = [
   { name: "google", label: "Sign In With Google", icon: "simple-icons:google" },
