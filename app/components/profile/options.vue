@@ -85,11 +85,11 @@
           <div v-for="asset in userStore.assets" :key="asset.id" class="flex flex-col items-center gap-2">
             <div class="group relative aspect-square w-[90%] overflow-hidden rounded-xl border">
               <img :src="asset.url" :alt="asset.label ?? 'Asset'" class="size-full object-cover">
-              <div class="absolute inset-0 flex items-center justify-center bg-muted/30 opacity-0 backdrop-blur-xs transition-all group-hover:opacity-100">
-                <button type="button" class="btn-ghost" aria-label="Delete asset" @click="handleAssetDelete(asset.id)">
+              <button type="button" class="media-overlay" aria-label="Delete asset" @click="handleAssetDelete(asset.id)">
+                <span class="media-chip text-danger">
                   <icon name="mdi:trash-can-outline" size="20" />
-                </button>
-              </div>
+                </span>
+              </button>
             </div>
             <span v-if="asset.label" class="w-full truncate text-center text-xs text-muted-foreground">{{ asset.label }}</span>
           </div>
@@ -120,7 +120,7 @@
               Revert all appearance settings to the default values.
             </p>
           </div>
-          <button type="button" class="btn-danger self-end md:self-auto" @click="handleResetAppearance">
+          <button type="button" class="btn-warning self-end md:self-auto" @click="handleResetAppearance">
             <icon name="mdi:restore" size="20" />
             <span>Reset</span>
           </button>

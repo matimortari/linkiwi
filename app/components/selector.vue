@@ -1,16 +1,19 @@
 <template>
-  <div class="navigation-group w-full justify-between rounded-[5rem] border p-2 transition-colors hover:bg-muted/30" :class="disabled ? 'cursor-not-allowed line-through opacity-50' : ''">
-    <label :for="id" class="text-sm font-medium">{{ label }}</label>
+  <div class="navigation-group w-full justify-between gap-4 py-2" :class="disabled ? 'cursor-not-allowed opacity-50' : ''">
+    <label :for="id" class="text-sm font-medium" :class="disabled ? 'line-through' : ''">{{ label }}</label>
 
-    <select
-      :id="id" :value="value"
-      :disabled="disabled" class="cursor-pointer bg-transparent p-2 text-end text-xs font-medium tracking-tight text-muted-foreground disabled:opacity-50"
-      @change="emit('update:value', ($event.target && ($event.target as HTMLSelectElement).value) ?? '')"
-    >
-      <option v-for="option in options" :key="option.value" :value="option.value">
-        {{ option.label }}
-      </option>
-    </select>
+    <div class="relative max-w-1/2">
+      <select
+        :id="id" :value="value"
+        :disabled="disabled" class="w-full cursor-pointer pr-8 pl-3 text-xs font-medium tracking-tight transition-colors hover:border-muted-foreground disabled:cursor-not-allowed"
+        @change="emit('update:value', ($event.target && ($event.target as HTMLSelectElement).value) ?? '')"
+      >
+        <option v-for="option in options" :key="option.value" :value="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      <icon name="mdi:chevron-down" size="15" class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground" />
+    </div>
   </div>
 </template>
 

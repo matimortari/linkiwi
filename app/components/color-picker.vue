@@ -1,12 +1,13 @@
 <template>
-  <div class="navigation-group w-full justify-between rounded-[5rem] border p-2 transition-colors hover:bg-muted/30" :class="disabled ? 'cursor-not-allowed line-through opacity-50' : ''">
-    <label :for="id" class="text-sm font-medium">{{ label }}</label>
+  <div class="navigation-group w-full justify-between gap-4 py-2" :class="disabled ? 'cursor-not-allowed opacity-50' : ''">
+    <label :for="id" class="text-sm font-medium" :class="disabled ? 'line-through' : ''">{{ label }}</label>
 
-    <div class="navigation-group">
-      <span class="text-sm font-medium tracking-tight text-muted-foreground">{{ value }}</span>
+    <div class="navigation-group gap-3 rounded-full border bg-card py-1 pr-1 pl-3 transition-colors hover:border-muted-foreground">
+      <span class="font-mono text-xs font-medium tracking-tight text-muted-foreground uppercase">{{ value }}</span>
       <input
         :id="id" type="color"
         :value="value" :disabled="disabled"
+        class="size-6 border-0 p-0"
         @input="emit('update:value', ($event.target as HTMLInputElement)?.value)"
       >
     </div>

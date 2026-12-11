@@ -7,7 +7,7 @@
           <button
             v-for="option in WIDGET_OPTIONS" :key="option.type"
             type="button"
-            class="card navigation-group p-2! hover:bg-muted!"
+            class="navigation-group card p-2! hover:bg-muted!"
             :class="{ 'bg-muted!': form.type === option.type, 'cursor-not-allowed! opacity-40': !isUpdateMode && existingTypes.includes(option.type) }"
             :disabled="!isUpdateMode && existingTypes.includes(option.type)"
             @click="form.type = option.type"
@@ -33,7 +33,7 @@
           <button type="button" class="btn-ghost" @click="handleCancel">
             Cancel
           </button>
-          <button type="submit" class="btn-success" :disabled="!form.type || !form.handle">
+          <button type="submit" class="btn-primary" :disabled="!form.type || !form.handle">
             Confirm
           </button>
         </div>

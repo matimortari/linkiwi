@@ -1,20 +1,20 @@
 <template>
-  <div class="flex w-full flex-col gap-2 md:p-2">
-    <h6>
+  <section class="flex w-full flex-col gap-2">
+    <h6 class="text-muted-foreground">
       {{ label }}
     </h6>
 
-    <div class="space-y-2" role="radiogroup" :aria-label="label">
-      <label v-for="option in options" :key="option.value" class="group navigation-group cursor-pointer" :class="value === option.value ? '' : 'text-muted-foreground'">
+    <div class="flex flex-col gap-3 py-2" role="radiogroup" :aria-label="label">
+      <label v-for="option in options" :key="option.value" class="navigation-group group cursor-pointer" :class="value === option.value ? '' : 'text-muted-foreground'">
         <input
           type="radio" :value="option.value"
           :checked="value === option.value" :name="name"
           @change="emit('update:value', option.value)"
         >
-        <span class="rounded-[5rem] p-2 text-sm font-medium tracking-tight transition-colors group-hover:bg-muted/30" :class="value === option.value ? '' : 'text-muted-foreground'"> {{ option.label }}</span>
+        <span class="text-sm font-medium tracking-tight transition-colors group-hover:text-foreground" :class="value === option.value ? '' : 'text-muted-foreground'">{{ option.label }}</span>
       </label>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">

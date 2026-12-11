@@ -45,7 +45,7 @@
           >
             <img :src="asset.url" :alt="asset.label ?? 'Asset'" class="size-full object-cover">
             <div v-if="selectedAsset?.id === asset.id" class="absolute inset-0 flex items-center justify-center bg-primary/30">
-              <icon name="mdi:check" size="15" class="text-primary-foreground" />
+              <icon name="mdi:check" size="15" class="text-(--neutral-100)" />
             </div>
           </button>
         </div>
@@ -56,7 +56,7 @@
           <button type="button" class="btn-ghost" @click="handleCancel">
             Cancel
           </button>
-          <button type="submit" class="btn-success">
+          <button type="submit" class="btn-primary">
             Confirm
           </button>
         </div>

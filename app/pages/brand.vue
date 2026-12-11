@@ -15,8 +15,8 @@
       <div v-for="(asset, index) in SYMBOLS" :key="asset.name" class="flex flex-col gap-1">
         <div class="group relative flex h-40 items-center justify-center overflow-hidden rounded-lg border" :class="asset.bgClass">
           <img :src="asset.image" :alt="asset.name" class="h-24 w-auto object-contain">
-          <button type="button" class="brand-action" :aria-label="`Download ${asset.name}`" @click="handleDownloadImage(asset, index, symbolActions, $event)">
-            <span class="brand-chip">
+          <button type="button" class="media-overlay" :aria-label="`Download ${asset.name}`" @click="handleDownloadImage(asset, index, symbolActions, $event)">
+            <span class="media-chip">
               <span>Download</span>
               <icon :name="symbolActions[index]!.icon.value" size="20" />
             </span>
@@ -36,8 +36,8 @@
       <div v-for="(asset, index) in WORDMARKS" :key="asset.name" class="flex flex-col gap-1">
         <div class="group relative flex h-40 items-center justify-center overflow-hidden rounded-lg border" :class="asset.bgClass">
           <img :src="asset.image" :alt="asset.name" class="h-12 w-auto object-contain">
-          <button type="button" class="brand-action" :aria-label="`Download ${asset.name}`" @click="handleDownloadImage(asset, index, wordmarkActions, $event)">
-            <span class="brand-chip">
+          <button type="button" class="media-overlay" :aria-label="`Download ${asset.name}`" @click="handleDownloadImage(asset, index, wordmarkActions, $event)">
+            <span class="media-chip">
               <span>Download</span>
               <icon :name="wordmarkActions[index]!.icon.value" size="20" />
             </span>
@@ -61,8 +61,8 @@
       <div class="grid grid-cols-2 gap-2">
         <div v-for="(color, index) in BRAND_COLORS" :key="color.name" class="flex flex-col gap-1">
           <div class="group relative h-40 overflow-hidden rounded-lg border md:h-48" :style="{ backgroundColor: `var(${color.var})` }">
-            <button type="button" class="brand-action" :aria-label="`Copy ${color.value}`" @click="handleCopyColor(color.value, index, brandActions, $event)">
-              <span class="brand-chip font-mono">
+            <button type="button" class="media-overlay" :aria-label="`Copy ${color.value}`" @click="handleCopyColor(color.value, index, brandActions, $event)">
+              <span class="media-chip font-mono">
                 <span>{{ color.value }}</span>
                 <icon :name="brandActions[index]!.icon.value" size="15" />
               </span>
@@ -81,8 +81,8 @@
       <div class="grid grid-cols-3 gap-2">
         <div v-for="(color, index) in NEUTRAL_SCALE" :key="color.name" class="flex flex-col gap-1">
           <div class="group relative h-28 overflow-hidden rounded-lg border md:h-32" :style="{ backgroundColor: `var(${color.var})` }">
-            <button type="button" class="brand-action" :aria-label="`Copy ${color.value}`" @click="handleCopyColor(color.value, index, neutralActions, $event)">
-              <span class="brand-chip font-mono">
+            <button type="button" class="media-overlay" :aria-label="`Copy ${color.value}`" @click="handleCopyColor(color.value, index, neutralActions, $event)">
+              <span class="media-chip font-mono">
                 <span>{{ color.value }}</span>
                 <icon :name="neutralActions[index]!.icon.value" size="15" />
               </span>
@@ -98,27 +98,17 @@
         Status Colors
       </h3>
 
-      <div class="grid gap-2 md:grid-cols-2">
-        <div v-for="(status, statusIndex) in STATUS_COLORS" :key="status.name" class="flex flex-col gap-1">
-          <div class="flex h-28 overflow-hidden rounded-lg border md:h-32">
-            <div class="group relative h-full w-1/2" :style="{ backgroundColor: `var(${status.darkVar})` }">
-              <button type="button" class="brand-action" :aria-label="`Copy ${status.darkVal}`" @click="handleCopyColor(status.darkVal, statusIndex * 2, statusActions, $event)">
-                <span class="brand-chip font-mono">
-                  <span>{{ status.darkVal }}</span>
-                  <icon :name="statusActions[statusIndex * 2]!.icon.value" size="15" />
-                </span>
-              </button>
-            </div>
-            <div class="group relative h-full w-1/2" :style="{ backgroundColor: `var(${status.lightVar})` }">
-              <button type="button" class="brand-action" :aria-label="`Copy ${status.lightVal}`" @click="handleCopyColor(status.lightVal, (statusIndex * 2) + 1, statusActions, $event)">
-                <span class="brand-chip font-mono">
-                  <span>{{ status.lightVal }}</span>
-                  <icon :name="statusActions[(statusIndex * 2) + 1]!.icon.value" size="15" />
-                </span>
-              </button>
-            </div>
+      <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <div v-for="(color, index) in STATUS_COLORS" :key="color.name" class="flex flex-col gap-1">
+          <div class="group relative aspect-square overflow-hidden rounded-lg border" :style="{ backgroundColor: `var(${color.var})` }">
+            <button type="button" class="media-overlay" :aria-label="`Copy ${color.value}`" @click="handleCopyColor(color.value, index, statusActions, $event)">
+              <span class="media-chip font-mono">
+                <span>{{ color.value }}</span>
+                <icon :name="statusActions[index]!.icon.value" size="15" />
+              </span>
+            </button>
           </div>
-          <span class="text-caption">{{ status.name }}</span>
+          <span class="text-caption">{{ color.name }}</span>
         </div>
       </div>
     </div>
@@ -131,7 +121,7 @@ const symbolActions = SYMBOLS.map(() => useActionIcon("mdi:download"))
 const wordmarkActions = WORDMARKS.map(() => useActionIcon("mdi:download"))
 const neutralActions = NEUTRAL_SCALE.map(() => useActionIcon("mdi:content-copy"))
 const brandActions = BRAND_COLORS.map(() => useActionIcon("mdi:content-copy"))
-const statusActions = Array.from({ length: STATUS_COLORS.length * 2 }, () => useActionIcon("mdi:content-copy"))
+const statusActions = STATUS_COLORS.map(() => useActionIcon("mdi:content-copy"))
 const revealedEl = ref<HTMLElement | null>(null)
 useClickOutside(revealedEl, () => {
   revealedEl.value?.classList.remove("is-revealed")
@@ -179,49 +169,3 @@ useHead({
 
 definePageMeta({ layout: "content" })
 </script>
-
-<style scoped>
-.brand-action {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  transition: background-color var(--transition);
-}
-
-.brand-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  border-radius: 0.375rem;
-  background-color: var(--card);
-  padding: 0.375rem 0.625rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--muted-foreground);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-
-.brand-action:focus-visible,
-.group.is-revealed > .brand-action {
-  background-color: rgb(0 0 0 / 0.5);
-}
-
-.brand-action:focus-visible > .brand-chip,
-.group.is-revealed > .brand-action > .brand-chip {
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .group:hover > .brand-action {
-    background-color: rgb(0 0 0 / 0.5);
-  }
-
-  .group:hover > .brand-action > .brand-chip {
-    opacity: 1;
-  }
-}
-</style>

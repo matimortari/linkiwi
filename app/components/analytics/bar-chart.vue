@@ -46,7 +46,7 @@ const chartOptions: ChartOptions<"bar"> = {
       ticks: { font: { size: 9 }, precision: 0, padding: 6, maxTicksLimit: 6 },
     },
   },
-  elements: { bar: { borderSkipped: false, backgroundColor: "#eab308" } },
+  elements: { bar: { borderSkipped: false, backgroundColor: "#4682cc" } },
   animation: { duration: 750, easing: "easeInOutQuart" },
 }
 </script>

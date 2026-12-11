@@ -14,7 +14,7 @@
       <div v-if="activeTab === 'qr'" class="card flex flex-col items-center gap-4">
         <div ref="qrContainer" class="overflow-hidden rounded-xl" />
 
-        <button type="button" class="btn-ghost" @click="downloadQRCode()">
+        <button type="button" class="btn-secondary" @click="downloadQRCode()">
           <icon :name="downloadAction.icon.value" size="20" />
           <span>Download QR Code</span>
         </button>

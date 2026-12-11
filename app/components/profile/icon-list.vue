@@ -6,7 +6,7 @@
       :animation="150" @end="reorderIcons"
     >
       <li v-for="icon in orderedIcons" :key="icon.id" class="relative flex size-12 shrink-0 items-center justify-center rounded-full" :class="{ 'opacity-60': !icon.isVisible }">
-        <button type="button" class="drag-handle btn-ghost absolute -top-3 -left-3 cursor-move p-0!" aria-label="Drag to reorder">
+        <button type="button" class="btn-ghost drag-handle absolute -top-3 -left-3 cursor-move p-0!" aria-label="Drag to reorder">
           <icon name="mdi:drag-vertical" size="25" class="text-muted" />
         </button>
         <nuxt-link :to="icon.url" class="btn-ghost" :aria-label="icon.platform" target="_blank">

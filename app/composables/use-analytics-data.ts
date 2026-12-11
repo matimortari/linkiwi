@@ -2,7 +2,7 @@ export function useAnalyticsData() {
   const analyticsStore = useAnalyticsStore()
   const userStore = useUserStore()
 
-  const CHART_COLORS = ["#4a69b9", "#709775", "#d88c76", "#8b7d9b", "#cf9e55", "#5b9b9b", "#b87a84", "#768493"]
+  const CHART_COLORS = ["#4682cc", "#c76171", "#219a88", "#9274c3", "#5d9850", "#b86fa9"]
 
   // Helper function to format referrer source label
   function formatSourceLabel(source: string | null | undefined): string {
@@ -44,12 +44,13 @@ export function useAnalyticsData() {
     return labels[source] || source.charAt(0).toUpperCase() + source.slice(1)
   }
 
-  // Chart data builder
-  function buildChart(values: number[], labels: string[], label: string) {
+  // Chart data builder (bars cycle through the palette; single-series lines keep one color)
+  function buildChart(values: number[], labels: string[], label: string, varied = true) {
     if (!values.some(v => v > 0)) {
       return null
     }
-    return { labels, datasets: [{ label, data: values, backgroundColor: "#6366f1" }] }
+    const backgroundColor = varied ? values.map((_, index) => CHART_COLORS[index % CHART_COLORS.length]!) : CHART_COLORS[0]!
+    return { labels, datasets: [{ label, data: values, backgroundColor }] }
   }
 
   function buildChartFromGroupedCounts(countsByDate: Record<string, number>, label: string) {
@@ -67,7 +68,7 @@ export function useAnalyticsData() {
   const joinedAt = computed(() => userStore.user?.createdAt)
   const linkClicksByDate = computed(() => Object.fromEntries(stats.value.filter(row => row.linkClicks > 0).map(row => [row.date, row.linkClicks])))
   const iconClicksByDate = computed(() => Object.fromEntries(stats.value.filter(row => row.iconClicks > 0).map(row => [row.date, row.iconClicks])))
-  const pageViewsChartData = computed(() => stats.value.length ? buildChart(stats.value.map(s => s.pageViews), stats.value.map(s => s.date), "Page Views") : null)
+  const pageViewsChartData = computed(() => stats.value.length ? buildChart(stats.value.map(s => s.pageViews), stats.value.map(s => s.date), "Page Views", false) : null)
   const linkClicksChartData = computed(() => buildChartFromGroupedCounts(linkClicksByDate.value, "Total Link Clicks"))
   const iconClicksChartData = computed(() => buildChartFromGroupedCounts(iconClicksByDate.value, "Total Social Icon Clicks"))
 

@@ -32,7 +32,7 @@
       <nav class="flex flex-col gap-2" aria-label="Main Navigation">
         <nuxt-link
           v-for="link in SIDEBAR_NAV_LINKS" :key="link.url"
-          :to="link.url" class="text-caption navigation-group justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30"
+          :to="link.url" class="navigation-group text-caption justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30"
           :class="{ 'border-l-2 border-l-secondary!': route.path === link.url }"
           @click="sidebar.close()"
         >
@@ -44,15 +44,15 @@
       <div class="border-t md:flex-1" />
 
       <nav class="flex flex-col gap-2" aria-label="Mobile Navigation Actions">
-        <button type="button" class="text-caption navigation-group justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30" @click="dialog.open('share')">
+        <button type="button" class="navigation-group text-caption justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30" @click="dialog.open('share')">
           <icon name="mdi:share-variant-outline" size="25" />
           <span>Share</span>
         </button>
-        <button type="button" class="text-caption navigation-group justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30" @click="toggleTheme">
+        <button type="button" class="navigation-group text-caption justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30" @click="toggleTheme">
           <icon :name="themeIcon" size="25" />
           <span>Toggle Theme</span>
         </button>
-        <button type="button" class="text-caption navigation-group justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30" @click="signOut">
+        <button type="button" class="navigation-group text-caption justify-start rounded-lg rounded-l-none p-2 transition-all hover:bg-muted/30" @click="signOut">
           <icon name="mdi:logout" size="25" />
           <span>Sign Out</span>
         </button>
