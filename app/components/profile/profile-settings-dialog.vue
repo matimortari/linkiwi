@@ -25,7 +25,7 @@
           <button type="button" class="btn-ghost" @click="emit('close')">
             Cancel
           </button>
-          <button type="submit" class="btn-success">
+          <button type="submit" class="btn-primary">
             <icon :name="profileAction.icon.value" size="20" />
             <span>Save</span>
           </button>

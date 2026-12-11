@@ -19,7 +19,7 @@
           >
             <img :src="asset.url" :alt="asset.label ?? 'Asset'" class="size-full object-cover">
             <div v-if="isSelected(asset.id)" class="absolute inset-0 flex items-center justify-center bg-primary/30">
-              <span class="text-primary-foreground flex size-5 items-center justify-center rounded-full bg-primary text-xs font-semibold">
+              <span class="flex size-5 items-center justify-center rounded-full bg-primary text-xs font-semibold text-(--neutral-100)">
                 {{ selectedIndex(asset.id) + 1 }}
               </span>
             </div>
@@ -34,7 +34,7 @@
           <button type="button" class="btn-ghost" @click="handleCancel">
             Cancel
           </button>
-          <button type="button" class="btn-success" :disabled="!selected.length" @click="handleSubmit">
+          <button type="button" class="btn-primary" :disabled="!selected.length" @click="handleSubmit">
             Confirm
           </button>
         </div>

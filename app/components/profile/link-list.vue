@@ -20,9 +20,9 @@
           @end="reorderItems"
         >
           <li v-for="item in group.items.value" :key="item.id">
-            <div v-if="item.type === 'DIVIDER'" class="card navigation-group justify-between py-2!" :class="{ 'opacity-50': !item.isVisible }">
+            <div v-if="item.type === 'DIVIDER'" class="navigation-group card justify-between py-2!" :class="{ 'opacity-50': !item.isVisible }">
               <div class="navigation-group">
-                <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                <button type="button" class="btn-ghost drag-handle cursor-move p-0!" aria-label="Drag to reorder">
                   <icon name="mdi:drag-vertical" size="25" class="text-muted" />
                 </button>
                 <icon name="mdi:minus" size="20" class="text-muted-foreground" />
@@ -39,7 +39,7 @@
             <div v-else-if="item.type === 'LINK' && item.link" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
               <div class="flex items-center justify-between">
                 <div class="navigation-group min-w-0">
-                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                  <button type="button" class="btn-ghost drag-handle cursor-move p-0!" aria-label="Drag to reorder">
                     <icon name="mdi:drag-vertical" size="25" class="text-muted" />
                   </button>
                   <img v-if="item.link.imageUrl" :src="item.link.imageUrl" :alt="item.link.label" class="size-6 shrink-0 rounded-full object-cover">
@@ -61,7 +61,7 @@
             <div v-else-if="item.type === 'WIDGET' && item.widget" class="card flex flex-col gap-0.5" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
               <div class="flex items-center justify-between">
                 <div class="navigation-group min-w-0">
-                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                  <button type="button" class="btn-ghost drag-handle cursor-move p-0!" aria-label="Drag to reorder">
                     <icon name="mdi:drag-vertical" size="25" class="text-muted" />
                   </button>
                   <icon :name="WIDGET_ICONS[item.widget.type]" size="20" class="shrink-0 text-muted-foreground" />
@@ -80,7 +80,7 @@
             <div v-else-if="item.type === 'PHOTO_GRID'" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
               <div class="flex items-center justify-between">
                 <div class="navigation-group min-w-0">
-                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                  <button type="button" class="btn-ghost drag-handle cursor-move p-0!" aria-label="Drag to reorder">
                     <icon name="mdi:drag-vertical" size="25" class="text-muted" />
                   </button>
                   <icon name="mdi:image-multiple-outline" size="20" class="shrink-0 text-muted-foreground" />
@@ -99,7 +99,7 @@
             <div v-else-if="item.type === 'LOCATION' && item.location" class="card flex flex-col gap-1" :class="{ 'border-dashed! opacity-60': !item.isVisible }">
               <div class="flex items-center justify-between">
                 <div class="navigation-group min-w-0">
-                  <button type="button" class="drag-handle btn-ghost cursor-move p-0!" aria-label="Drag to reorder">
+                  <button type="button" class="btn-ghost drag-handle cursor-move p-0!" aria-label="Drag to reorder">
                     <icon name="mdi:drag-vertical" size="25" class="text-muted" />
                   </button>
                   <icon name="mdi:map-marker-outline" size="20" class="shrink-0 text-muted-foreground" />

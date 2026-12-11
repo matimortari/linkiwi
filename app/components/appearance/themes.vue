@@ -11,13 +11,13 @@
       </button>
     </div>
 
-    <div class="scroll-area mx-1 grid max-h-128 grid-cols-2 gap-2 overflow-auto pr-1 md:mx-4 md:grid-cols-3 md:gap-4 xl:grid-cols-4">
+    <div class="scroll-area mx-1 grid max-h-128 grid-cols-2 gap-2 overflow-auto p-1 md:mx-4 md:grid-cols-3 md:gap-4 xl:grid-cols-4">
       <div v-for="(theme, index) in THEMES" :key="theme.title" class="flex flex-col items-center gap-2">
         <button
           type="button" tabindex="0"
           :aria-label="`Select ${theme.title} theme`" :aria-pressed="selectedTheme === theme.title"
           class="relative flex aspect-3/4 w-full flex-col items-center gap-4 overflow-hidden rounded-2xl border p-4 transition-all"
-          :class="selectedTheme === theme.title ? 'border-secondary ring-2 ring-secondary/50' : 'opacity-80 hover:border-secondary/50 hover:opacity-100'"
+          :class="selectedTheme === theme.title ? 'border-primary ring-2 ring-primary/40 ring-offset-2 ring-offset-background' : 'hover:-translate-y-0.5 hover:border-muted-foreground hover:shadow-md'"
           :style="themeStyles[index]?.backgroundStyle.value ?? {}" @click="selectTheme(theme.title)"
         >
           <span
@@ -35,9 +35,14 @@
             <span v-for="i in 4" :key="i" class="h-7 w-full" :style="themeStyles[index]?.linkStyle(false) ?? {}" />
           </div>
 
-          <span v-if="selectedTheme === theme.title" class="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-success shadow-lg">
-            <icon name="mdi:check-bold" size="15" />
-          </span>
+          <transition
+            enter-active-class="transition duration-(--duration-base) ease-(--ease-emphasized)" enter-from-class="scale-50 opacity-0"
+            leave-active-class="transition duration-(--duration-fast) ease-(--ease-standard)" leave-to-class="scale-50 opacity-0"
+          >
+            <span v-if="selectedTheme === theme.title" class="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-primary text-(--neutral-100)">
+              <icon name="mdi:check" size="15" />
+            </span>
+          </transition>
         </button>
 
         <span class="w-full truncate text-center text-xs font-medium" :class="selectedTheme === theme.title ? 'text-foreground' : 'text-muted-foreground'">{{ theme.title }}</span>

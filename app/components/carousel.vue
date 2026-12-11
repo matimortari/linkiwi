@@ -24,7 +24,7 @@
               {{ preset.description }}
             </p>
 
-            <ul class="my-2 navigation-group w-full justify-center">
+            <ul class="navigation-group my-2 w-full justify-center">
               <li v-for="icon in preset.icons" :key="icon.id" class="flex size-10 items-center justify-center rounded-full" :style="iconStyle(preset)">
                 <icon :name="icon.logo" size="20" :style="iconInnerStyle(preset)" />
               </li>

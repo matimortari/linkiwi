@@ -8,13 +8,13 @@
       <div class="scroll-area flex min-w-0 flex-1 gap-1 rounded-full border p-1 max-md:overflow-visible md:overflow-x-auto">
         <button
           v-for="t in APPEARANCE_TABS" :key="t.value"
-          type="button" class="group/tooltip relative navigation-group flex-1 justify-center rounded-full p-2 text-sm font-semibold whitespace-nowrap transition-colors"
-          :class="activeTab === t.value ? 'bg-primary text-neutral-100' : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'" :aria-expanded="openTooltipKey === t.value"
+          type="button" class="navigation-group group/tooltip relative flex-1 justify-center rounded-full p-2 text-sm font-semibold whitespace-nowrap transition-colors"
+          :class="activeTab === t.value ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'" :aria-expanded="openTooltipKey === t.value"
           :aria-label="t.label" @click="handleTabClick(t.value, $event)"
         >
           <icon :name="t.icon" size="20" />
           <span class="max-md:hidden">{{ t.label }}</span>
-          <span class="card pointer-events-none absolute top-full right-0 z-10 -mt-1 w-max p-1! text-xs! font-normal transition-opacity group-hover/tooltip:opacity-100 md:hidden" :class="openTooltipKey === t.value ? 'opacity-100' : 'opacity-0'">{{ t.label }}</span>
+          <span class="tooltip top-full right-0 z-10 -mt-1 [--tooltip-shift:-0.25rem] group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 md:hidden" :class="openTooltipKey === t.value ? 'translate-y-0 opacity-100' : ''">{{ t.label }}</span>
         </button>
       </div>
 

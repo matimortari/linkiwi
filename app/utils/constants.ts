@@ -207,36 +207,36 @@ export const OAUTH_PROVIDERS: { name: string, label: string, icon: string }[] = 
 
 // Brand assets
 export const SYMBOLS: { name: string, image: any, bgClass: string }[] = [
-  { name: "Symbol", image: Symbol, bgClass: "bg-neutral-100" },
-  { name: "Symbol Mono (dark)", image: SymbolDark, bgClass: "bg-neutral-100" },
-  { name: "Symbol Mono (light)", image: SymbolLight, bgClass: "bg-neutral-900" },
+  { name: "Symbol", image: Symbol, bgClass: "bg-(--neutral-100)" },
+  { name: "Symbol Mono (dark)", image: SymbolDark, bgClass: "bg-(--neutral-100)" },
+  { name: "Symbol Mono (light)", image: SymbolLight, bgClass: "bg-(--neutral-900)" },
 ]
 
 export const WORDMARKS: { name: string, image: any, bgClass: string }[] = [
-  { name: "Wordmark (dark)", image: WordmarkDark, bgClass: "bg-neutral-100" },
-  { name: "Wordmark (light)", image: WordmarkLight, bgClass: "bg-neutral-900" },
+  { name: "Wordmark (dark)", image: WordmarkDark, bgClass: "bg-(--neutral-100)" },
+  { name: "Wordmark (light)", image: WordmarkLight, bgClass: "bg-(--neutral-900)" },
 ]
 
 export const NEUTRAL_SCALE: { name: string, var: string, value: string }[] = [
-  { name: "Neutral/100", var: "--neutral-100", value: "#fafafa" },
-  { name: "Neutral/200", var: "--neutral-200", value: "#f4f4f5" },
-  { name: "Neutral/300", var: "--neutral-300", value: "#d4d4d8" },
-  { name: "Neutral/400", var: "--neutral-400", value: "#a1a1aa" },
-  { name: "Neutral/500", var: "--neutral-500", value: "#71717a" },
-  { name: "Neutral/600", var: "--neutral-600", value: "#52525b" },
-  { name: "Neutral/700", var: "--neutral-700", value: "#3f3f46" },
-  { name: "Neutral/800", var: "--neutral-800", value: "#18181b" },
-  { name: "Neutral/900", var: "--neutral-900", value: "#09090b" },
+  { name: "Neutral/100", var: "--neutral-100", value: "#f9fbf9" },
+  { name: "Neutral/200", var: "--neutral-200", value: "#f1f4f1" },
+  { name: "Neutral/300", var: "--neutral-300", value: "#e0e4e0" },
+  { name: "Neutral/400", var: "--neutral-400", value: "#a1a8a1" },
+  { name: "Neutral/500", var: "--neutral-500", value: "#717871" },
+  { name: "Neutral/600", var: "--neutral-600", value: "#515851" },
+  { name: "Neutral/700", var: "--neutral-700", value: "#3d433e" },
+  { name: "Neutral/800", var: "--neutral-800", value: "#171a18" },
+  { name: "Neutral/900", var: "--neutral-900", value: "#090b0a" },
 ]
 
 export const BRAND_COLORS: { name: string, var: string, value: string }[] = [
-  { name: "Primary", var: "--brand-primary", value: "#365941" },
-  { name: "Secondary", var: "--brand-secondary", value: "#659371" },
+  { name: "Primary", var: "--brand-primary", value: "#667f47" },
+  { name: "Secondary", var: "--brand-secondary", value: "#5a7e72" },
 ]
 
-export const STATUS_COLORS: { name: string, darkVar: string, darkVal: string, lightVar: string, lightVal: string }[] = [
-  { name: "Danger", darkVar: "--red-dark", darkVal: "#811919", lightVar: "--red-light", lightVal: "#c12525" },
-  { name: "Success", darkVar: "--green-dark", darkVal: "#005e3b", lightVar: "--green-light", lightVal: "#008c59" },
-  { name: "Warning", darkVar: "--orange-dark", darkVal: "#ae5f05", lightVar: "--orange-light", lightVal: "#f88e13" },
-  { name: "Info", darkVar: "--blue-dark", darkVal: "#2c5c95", lightVar: "--blue-light", lightVal: "#558ccd" },
+export const STATUS_COLORS: { name: string, var: string, value: string }[] = [
+  { name: "Danger", var: "--red", value: "#ca4d50" },
+  { name: "Success", var: "--green", value: "#1c8757" },
+  { name: "Warning", var: "--orange", value: "#b06411" },
+  { name: "Info", var: "--blue", value: "#297bbe" },
 ]

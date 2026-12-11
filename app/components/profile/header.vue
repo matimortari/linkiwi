@@ -10,9 +10,12 @@
     >
       <img v-if="user?.banner?.url" :src="user.banner.url" alt="Banner" class="size-full object-cover">
       <span v-else class="text-caption flex size-full items-center justify-center">No banner uploaded</span>
-      <div class="absolute inset-0 hidden items-center justify-center bg-muted/30 opacity-0 backdrop-blur-xs transition-all md:flex md:group-hover:opacity-100">
-        <icon name="mdi:image-edit-outline" size="30" class="text-[#f9fafb]" />
-      </div>
+      <span class="media-overlay max-md:hidden">
+        <span class="media-chip">
+          <icon name="mdi:image-edit-outline" size="20" />
+          <span>Edit Banner</span>
+        </span>
+      </span>
       <span class="absolute top-2 right-2 flex size-8 items-center justify-center rounded-lg border bg-card/80 md:hidden">
         <icon name="mdi:image-edit-outline" size="20" />
       </span>
@@ -24,10 +27,12 @@
           <div class="relative size-full overflow-hidden rounded-full border-4 border-card">
             <img :src="user.image" alt="Avatar" class="size-full object-cover select-none">
             <button
-              type="button" class="absolute inset-0 hidden cursor-pointer items-center justify-center bg-muted/30 opacity-0 backdrop-blur-xs transition-all md:flex md:group-hover:opacity-100"
+              type="button" class="media-overlay cursor-pointer max-md:hidden"
               aria-label="Change picture" @click="avatarInput?.click()"
             >
-              <icon name="mdi:camera" size="20" class="text-[#f9fafb]" />
+              <span class="media-chip">
+                <icon name="mdi:camera-outline" size="20" />
+              </span>
             </button>
           </div>
           <input

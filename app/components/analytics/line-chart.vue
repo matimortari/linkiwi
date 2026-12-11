@@ -36,8 +36,8 @@ const chartOptions: ChartOptions<"line"> = {
     },
   },
   elements: {
-    line: { borderWidth: 2, borderColor: "#6366f1", fill: false },
-    point: { radius: 3, hoverRadius: 6, backgroundColor: "#6366f1", borderColor: "#6366f1", hoverBorderWidth: 2 },
+    line: { borderWidth: 2, borderColor: "#4682cc", fill: false },
+    point: { radius: 3, hoverRadius: 6, backgroundColor: "#4682cc", borderColor: "#4682cc", hoverBorderWidth: 2 },
   },
   scales: {
     x: {

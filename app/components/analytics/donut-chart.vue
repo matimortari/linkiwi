@@ -27,9 +27,9 @@ ChartJS.register(ArcElement, Tooltip, Legend)
 function sliceColor(index: number): string {
   const colors = props.chartData.datasets[0]?.backgroundColor
   if (Array.isArray(colors)) {
-    return String(colors[index] ?? "#6366f1")
+    return String(colors[index] ?? "#4682cc")
   }
-  return typeof colors === "string" ? colors : "#6366f1"
+  return typeof colors === "string" ? colors : "#4682cc"
 }
 
 const chartOptions: ChartOptions<"doughnut"> = {

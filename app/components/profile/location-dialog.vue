@@ -12,7 +12,7 @@
           <input
             id="location-search" v-model="searchQuery"
             type="text" placeholder="Search OpenStreetMap…"
-            @keydown.enter.prevent="searchPlaces"
+            class="min-w-0 flex-1" @keydown.enter.prevent="searchPlaces"
           >
           <button type="button" class="btn shrink-0" :disabled="searching || searchQuery.trim().length < 2" @click="searchPlaces">
             <icon :name="searching ? 'mdi:loading' : 'mdi:magnify'" size="20" :class="{ 'animate-spin': searching }" />
@@ -69,7 +69,7 @@
           <button type="button" class="btn-ghost" @click="handleCancel">
             Cancel
           </button>
-          <button type="submit" class="btn-success" :disabled="!canSubmit">
+          <button type="submit" class="btn-primary" :disabled="!canSubmit">
             Confirm
           </button>
         </div>

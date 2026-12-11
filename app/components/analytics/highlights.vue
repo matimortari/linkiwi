@@ -40,7 +40,7 @@
       </div>
 
       <div class="navigation-group">
-        <button type="button" class="btn-info" @click="handleApplyFilter">
+        <button type="button" class="btn-primary" @click="handleApplyFilter">
           <icon name="mdi:filter-outline" size="20" />
           <span>Apply</span>
         </button>

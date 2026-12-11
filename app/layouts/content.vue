@@ -5,7 +5,7 @@
     <div v-if="isTocOpen" aria-hidden="true" class="fixed inset-0 z-30 bg-black/50 backdrop-blur-xs xl:hidden" @click="isTocOpen = false" />
 
     <aside
-      id="table-of-contents" class="scroll-area fixed top-16 left-0 z-30 h-[calc(100vh-4rem)] w-80 overflow-y-auto bg-background p-8 transition-transform md:z-20 xl:sticky xl:top-24 xl:h-[calc(100vh-6rem)] xl:translate-x-0"
+      id="table-of-contents" class="scroll-area fixed top-16 left-0 z-35 h-[calc(100vh-4rem)] w-80 overflow-y-auto bg-background p-8 transition-transform max-xl:border-r xl:sticky xl:top-24 xl:z-20 xl:h-[calc(100vh-6rem)] xl:translate-x-0"
       :class="isTocOpen ? 'translate-x-0' : '-translate-x-full'"
     >
       <p class="mb-4 text-sm font-bold tracking-wider text-muted-foreground uppercase">
@@ -30,7 +30,11 @@
       <slot />
     </main>
 
-    <button type="button" class="btn fixed bottom-6 left-6 z-30" aria-label="Scroll to top" @click="scrollToTop">
+    <button
+      type="button" class="btn fixed bottom-6 left-6 z-20 shadow-md transition-all duration-(--duration-base)"
+      :class="isScrolled ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'" aria-label="Scroll to top"
+      :tabindex="isScrolled ? 0 : -1" @click="scrollToTop"
+    >
       <icon name="mdi:arrow-up" size="25" />
     </button>
   </div>
@@ -43,6 +47,7 @@ const route = useRoute()
 const isTocOpen = ref(false)
 const headings = ref<{ id: string, text: string, level: 2 | 3 }[]>([])
 const activeId = ref("")
+const isScrolled = ref(false)
 
 function collectHeadingEls() {
   return Array.from(document.querySelectorAll<HTMLElement>(".prose :is(h2, h3)[id]"))
@@ -58,6 +63,7 @@ function extractHeadings() {
 }
 
 function updateActiveHeading() {
+  isScrolled.value = globalThis.scrollY > 400
   const headingEls = collectHeadingEls()
   if (!headingEls.length) {
     return

@@ -24,7 +24,7 @@
           <button type="button" class="btn-ghost" @click="handleCancel">
             Cancel
           </button>
-          <button type="submit" class="btn-success">
+          <button type="submit" class="btn-primary">
             Confirm
           </button>
         </div>

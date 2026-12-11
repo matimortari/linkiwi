@@ -65,7 +65,7 @@
                       {{ stat.count }}
                     </td>
                     <td class="p-2 text-right text-xs md:px-4 md:text-sm">
-                      <span class="text-caption-info inline-flex items-center rounded-full border bg-primary/20 p-1 text-xs!">{{ stat.percentage }}%</span>
+                      <span class="inline-flex items-center rounded-full border border-primary/30 bg-primary/15 px-2 py-0.5 text-xs font-medium">{{ stat.percentage }}%</span>
                     </td>
                   </tr>
                 </template>

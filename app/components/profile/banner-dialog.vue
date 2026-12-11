@@ -68,7 +68,7 @@
         >
           <img :src="asset.url" :alt="asset.label ?? 'Asset'" class="size-full object-cover">
           <div v-if="selectedAssetId === asset.id" class="absolute inset-0 flex items-center justify-center bg-primary/30">
-            <icon name="mdi:check" size="15" class="text-primary-foreground" />
+            <icon name="mdi:check" size="15" class="text-(--neutral-100)" />
           </div>
         </button>
       </div>
@@ -84,7 +84,7 @@
           </button>
           <button
             v-else type="button"
-            class="btn-success" :disabled="!canSave"
+            class="btn-primary" :disabled="!canSave"
             @click="handleSave"
           >
             <icon :name="saveAction.icon.value" size="20" />
