@@ -2,9 +2,6 @@
   <h1>
     Brand Resources
   </h1>
-  <p class="text-caption max-w-xl">
-    Official LinKiwi logos, symbols, and color palette.
-  </p>
 
   <div class="space-y-2">
     <h2 id="symbols">
@@ -27,7 +24,7 @@
     </div>
   </div>
 
-  <div class="space-y-2">
+  <div class="mt-8 space-y-2 border-t pt-4">
     <h2 id="wordmarks">
       Wordmarks
     </h2>
@@ -48,7 +45,7 @@
     </div>
   </div>
 
-  <div class="space-y-2">
+  <div class="mt-8 space-y-2 border-t pt-4">
     <h2 id="colors">
       Colors
     </h2>

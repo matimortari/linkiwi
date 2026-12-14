@@ -26,7 +26,7 @@
             <icon name="mdi:arrow-right" size="25" />
           </nuxt-link>
 
-          <nuxt-link to="#product" class="btn-ghost border!">
+          <nuxt-link to="#features" class="btn-ghost border!">
             <span>Learn More</span>
             <icon name="mdi:arrow-down" size="25" />
           </nuxt-link>
