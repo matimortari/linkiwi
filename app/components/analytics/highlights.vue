@@ -4,28 +4,28 @@
       Analytics
     </h4>
 
-    <div class="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-end">
-      <div class="flex flex-row flex-wrap items-end gap-2">
-        <div class="flex flex-col gap-1">
-          <label for="analytics-date-from" class="text-caption">Date: From</label>
-          <input
-            id="analytics-date-from" v-model="fromDisplay"
-            v-maska="'####/##/##'" type="text"
-            placeholder="yyyy/mm/dd" class="max-w-32 text-sm md:max-w-44"
-            :class="{ 'border-danger!': fromDisplay && !dateFrom }" @blur="fromDisplay = commitDate(fromDisplay, 'dateFrom')"
-          >
-        </div>
+    <div class="flex flex-row flex-wrap items-end gap-2">
+      <div class="flex flex-col gap-1">
+        <label for="analytics-date-from" class="text-caption">Date: From</label>
+        <input
+          id="analytics-date-from" v-model="fromDisplay"
+          v-maska="'####/##/##'" type="text"
+          placeholder="yyyy/mm/dd" class="max-w-32 text-sm md:max-w-44"
+          :class="{ 'border-danger!': fromDisplay && !dateFrom }" @blur="fromDisplay = commitDate(fromDisplay, 'dateFrom')"
+        >
+      </div>
 
-        <div class="flex flex-col gap-1">
-          <label for="analytics-date-to" class="text-caption">Date: To</label>
-          <input
-            id="analytics-date-to" v-model="toDisplay"
-            v-maska="'####/##/##'" type="text"
-            placeholder="yyyy/mm/dd" class="max-w-32 text-sm md:max-w-44"
-            :class="{ 'border-danger!': toDisplay && !dateTo }" @blur="toDisplay = commitDate(toDisplay, 'dateTo')"
-          >
-        </div>
+      <div class="flex flex-col gap-1">
+        <label for="analytics-date-to" class="text-caption">Date: To</label>
+        <input
+          id="analytics-date-to" v-model="toDisplay"
+          v-maska="'####/##/##'" type="text"
+          placeholder="yyyy/mm/dd" class="max-w-32 text-sm md:max-w-44"
+          :class="{ 'border-danger!': toDisplay && !dateTo }" @blur="toDisplay = commitDate(toDisplay, 'dateTo')"
+        >
+      </div>
 
+      <div class="flex items-end gap-2 md:contents">
         <div class="flex flex-col gap-1">
           <label for="analytics-date-preset" class="text-caption">Quick range</label>
           <div class="relative">
@@ -37,17 +37,17 @@
             <icon name="mdi:chevron-down" size="15" class="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
-      </div>
 
-      <div class="navigation-group">
-        <button type="button" class="btn-primary" @click="handleApplyFilter">
-          <icon name="mdi:filter-outline" size="20" />
-          <span>Apply</span>
-        </button>
-        <button type="button" class="btn-ghost" :disabled="!dateFrom && !dateTo" @click="handleClearFilter">
-          <icon name="mdi:filter-remove-outline" size="20" />
-          <span>Clear</span>
-        </button>
+        <div class="navigation-group">
+          <button type="button" class="btn-primary" @click="handleApplyFilter">
+            <icon name="mdi:filter-outline" size="20" />
+            <span>Apply</span>
+          </button>
+          <button type="button" class="btn-ghost" :disabled="!dateFrom && !dateTo" @click="handleClearFilter">
+            <icon name="mdi:filter-remove-outline" size="20" />
+            <span class="hidden md:block">Clear</span>
+          </button>
+        </div>
       </div>
     </div>
 

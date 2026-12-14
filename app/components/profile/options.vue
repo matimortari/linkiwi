@@ -85,7 +85,7 @@
           <div v-for="asset in userStore.assets" :key="asset.id" class="flex flex-col items-center gap-2">
             <div class="group relative aspect-square w-[90%] overflow-hidden rounded-xl border">
               <img :src="asset.url" :alt="asset.label ?? 'Asset'" class="size-full object-cover">
-              <button type="button" class="media-overlay" aria-label="Delete asset" @click="handleAssetDelete(asset.id)">
+              <button type="button" class="media-overlay" aria-label="Delete asset" @click="handleAssetDelete(asset.id, $event)">
                 <span class="media-chip text-danger">
                   <icon name="mdi:trash-can-outline" size="20" />
                 </span>
@@ -169,6 +169,13 @@ const assetsOpen = ref(false)
 const dangerOpen = ref(false)
 const guestbookEnabled = ref(preferences.value?.enableGuestbook ?? false)
 const guestbookAction = useActionIcon("mdi:content-save-check")
+const revealedAsset = ref<HTMLElement | null>(null)
+useClickOutside(revealedAsset, hideRevealedAsset, { escapeKey: true })
+
+function hideRevealedAsset() {
+  revealedAsset.value?.classList.remove("is-revealed")
+  revealedAsset.value = null
+}
 
 async function handleSaveGuestbook() {
   await userStore.updatePreferences({ enableGuestbook: guestbookEnabled.value })
@@ -193,7 +200,15 @@ async function handleAssetUpload(e: Event) {
   ;(e.target as HTMLInputElement).value = ""
 }
 
-async function handleAssetDelete(id: string) {
+async function handleAssetDelete(id: string, event: MouseEvent) {
+  const tile = (event.currentTarget as HTMLElement).parentElement!
+  if (!globalThis.matchMedia("(hover: hover)").matches && revealedAsset.value !== tile) {
+    hideRevealedAsset()
+    tile.classList.add("is-revealed")
+    revealedAsset.value = tile
+    return
+  }
+
   if (!await confirm({ title: "Delete Image", message: "Are you sure you want to delete this image? It will be removed from any photo grids, links, or banners using it.", confirmLabel: "Delete", variant: "danger" })) {
     return
   }
