@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { assertValidUserSession, createAuthenticatedSession, destroyAuthenticatedSession, getSessionRegistration, registerSession, revokeSession, SESSION_ACTIVITY_TOUCH_MS, SESSION_INACTIVITY_MS, SESSION_MAX_AGE_MS } from "../../server/utils/session"
-import { clearUserSession, deleteCached, generateToken, getRedisClient, getUserSession, resetNitroMocks, setCached, setUserSession } from "../mocks/nitro-runtime"
+import { clearUserSession, db, deleteCached, generateToken, getRedisClient, getUserSession, resetNitroMocks, setCached, setUserSession } from "../mocks/nitro-runtime"
 
 function validSession(overrides: Record<string, unknown> = {}) {
   const now = Date.now()
@@ -79,6 +79,13 @@ describe("assertValidUserSession", () => {
   beforeEach(() => {
     resetNitroMocks()
     getRedisClient.mockResolvedValue({ get: vi.fn().mockResolvedValue("{\"userId\":\"u1\"}") })
+    db.user.findUnique.mockResolvedValue({ id: "u1" })
+  })
+
+  it("rejects sessions of deleted users", async () => {
+    db.user.findUnique.mockResolvedValue(null)
+    await expect(assertValidUserSession({} as any, validSession() as any)).rejects.toMatchObject({ statusCode: 401 })
+    expect(clearUserSession).toHaveBeenCalled()
   })
 
   it("accepts a valid session and refreshes activity when due", async () => {

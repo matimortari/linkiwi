@@ -16,36 +16,37 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 403, statusMessage: "You do not have permission to delete this asset" })
   }
 
-  // Find all photo grids that reference the asset before removing them
-  const photoUsages = await db.photoGridItem.findMany({ where: { assetId }, select: { gridId: true } })
-  const affectedGridIds = [...new Set(photoUsages.map(photo => photo.gridId))]
+  const deletedGridIds = await db.$transaction(async (tx) => {
+    const photoUsages = await tx.photoGridItem.findMany({ where: { assetId }, select: { gridId: true } })
+    const affectedGridIds = [...new Set(photoUsages.map(photo => photo.gridId))]
 
-  // Remove the asset from all links, photo grids, and banners that reference it
-  await Promise.all([
-    db.profileItemLink.updateMany({ where: { assetId }, data: { imageUrl: null, assetId: null } }),
-    db.photoGridItem.deleteMany({ where: { assetId } }),
-    db.userBanner.deleteMany({ where: { assetId } }),
-  ])
+    // Remove the asset from all links, photo grids, and banners that reference it
+    await Promise.all([
+      tx.profileItemLink.updateMany({ where: { assetId }, data: { imageUrl: null, assetId: null } }),
+      tx.photoGridItem.deleteMany({ where: { assetId } }),
+      tx.userBanner.deleteMany({ where: { assetId } }),
+    ])
 
-  // Re-pack remaining photo orders, and delete grids that became empty
-  const deletedGridIds: string[] = []
-  if (affectedGridIds.length) {
+    // Re-pack remaining photo orders, and delete grids that became empty
+    const emptyGridIds: string[] = []
     for (const gridId of affectedGridIds) {
-      const remaining = await db.photoGridItem.findMany({ where: { gridId }, orderBy: { order: "asc" }, select: { id: true } })
+      const remaining = await tx.photoGridItem.findMany({ where: { gridId }, orderBy: { order: "asc" }, select: { id: true } })
       if (!remaining.length) {
-        deletedGridIds.push(gridId)
+        emptyGridIds.push(gridId)
         continue
       }
 
-      await Promise.all(remaining.map((photo, order) => db.photoGridItem.update({ where: { id: photo.id }, data: { order } })))
+      await Promise.all(remaining.map((photo, order) => tx.photoGridItem.update({ where: { id: photo.id }, data: { order } })))
     }
-    if (deletedGridIds.length) {
-      await db.profileItem.deleteMany({ where: { id: { in: deletedGridIds } } })
+    if (emptyGridIds.length) {
+      await tx.profileItem.deleteMany({ where: { id: { in: emptyGridIds } } })
     }
-  }
 
-  await deleteFile(targetAsset.url)
-  await db.userAsset.delete({ where: { id: assetId } })
+    await tx.userAsset.delete({ where: { id: assetId } })
+    return emptyGridIds
+  })
+
+  await deleteFile(targetAsset.url).catch(err => console.error("Failed to delete asset file:", err))
 
   const user = await db.user.findUnique({ where: { id: sessionUser.id }, select: { slug: true } })
   await deleteCached(CacheKeys.userAssets(sessionUser.id), CacheKeys.userItems(sessionUser.id), CacheKeys.userData(sessionUser.id), CacheKeys.userProfile(user?.slug || ""))

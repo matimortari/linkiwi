@@ -17,9 +17,10 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: "User account not found" })
   }
 
-  await deleteCached(CacheKeys.userData(sessionUser.id), CacheKeys.userProfile(accountData.slug))
+  // Delete the user first (cascade will handle related records)
+  await db.user.delete({ where: { id: sessionUser.id } })
 
-  // Compile an inventory of every file the user owns and purge files from storage concurrently
+  // Compile an inventory of every file the user owned and purge files from storage concurrently
   const deadFiles: string[] = []
   if (accountData.image) {
     deadFiles.push(accountData.image)
@@ -37,8 +38,6 @@ export default defineEventHandler(async (event) => {
     await Promise.allSettled(deadFiles.map(url => deleteFile(url)))
   }
 
-  // Delete the user (cascade will handle related records) and revoke the session
-  await db.user.delete({ where: { id: sessionUser.id } })
   await destroyAuthenticatedSession(event)
   await deleteCached(CacheKeys.userData(sessionUser.id), CacheKeys.userProfile(accountData.slug))
 

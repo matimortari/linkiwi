@@ -102,6 +102,12 @@ export async function assertValidUserSession(event: H3Event, session: any, optio
     }
   }
 
+  const userExists = await db.user.findUnique({ where: { id: session.user.id }, select: { id: true } })
+  if (!userExists) {
+    await clearUserSession(event)
+    throw createError({ statusCode: 401, statusMessage: "Unauthorized" })
+  }
+
   const shouldTouch = options.touch === "always" || (options.touch !== false && now.getTime() - lastActivityAt.getTime() >= SESSION_ACTIVITY_TOUCH_MS)
   if (!shouldTouch) {
     return session
