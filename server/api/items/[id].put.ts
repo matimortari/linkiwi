@@ -7,8 +7,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: "Item ID is required" })
   }
 
-  // Rate limit: 50 item modifications per hour per account
-  await enforceRateLimit(event, `items:update:${sessionUser.id}`, 50)
+  // Rate limit: 200 item modifications per hour per account
+  await enforceRateLimit(event, `items:update:${sessionUser.id}`, 200)
 
   const body = await readBody(event)
   const result = updateProfileItemSchema.safeParse(body)
@@ -74,7 +74,7 @@ export default defineEventHandler(async (event) => {
     updatePayload.location = { update: result.data.location }
   }
 
-  // Fire the single transaction update statement down to PostgreSQL
+  // Update the profile item and include type-specific data in the response
   const updatedItem = await db.profileItem.update({
     where: { id: itemId },
     data: updatePayload,

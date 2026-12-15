@@ -44,9 +44,17 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: `User '${slug}' not found` })
   }
 
-  const hasActiveSchedule = profile.items.some(item => item.scheduledStart && item.scheduledEnd && new Date(item.scheduledEnd) > new Date(item.scheduledStart))
+  // Cache for up to 5 minutes, but never past the moment the next item should appear or disappear
+  const nextItem = await db.profileItem.findFirst({
+    where: { userId: profile.id, isVisible: true, scheduledStart: { gt: now } },
+    orderBy: { scheduledStart: "asc" },
+    select: { scheduledStart: true },
+  })
 
-  await setCached(cacheKey, profile, hasActiveSchedule ? 60 : 300)
+  const scheduleChanges = [nextItem?.scheduledStart, ...profile.items.map(item => item.scheduledEnd)].filter(date => !!date)
+  const ttl = Math.min(300, ...scheduleChanges.map(date => Math.max(1, Math.ceil((date.getTime() - now.getTime()) / 1000))))
+
+  await setCached(cacheKey, profile, ttl)
 
   return { profile }
 })
