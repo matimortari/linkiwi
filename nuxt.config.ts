@@ -1,5 +1,19 @@
 import tailwindcss from "@tailwindcss/vite"
 
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://cloudflareinsights.com",
+  "frame-src https://open.spotify.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ")
+
 export default defineNuxtConfig({
   modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxtjs/color-mode", "@nuxtjs/seo", "@pinia/nuxt", "@vueuse/motion/nuxt", "nuxt-auth-utils"],
   runtimeConfig: {
@@ -20,8 +34,10 @@ export default defineNuxtConfig({
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
         "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        ...(process.env.NODE_ENV === "production" ? { "Content-Security-Policy": contentSecurityPolicy } : {}),
       },
     },
+    "/api/**": { headers: { "Cache-Control": "no-store" } },
   },
   devServer: { host: "0.0.0.0" },
   nitro: {
