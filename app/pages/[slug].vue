@@ -7,7 +7,7 @@
     </ClientOnly>
 
     <Loading v-if="loading" class="absolute inset-0 flex items-center justify-center backdrop-blur-sm" />
-    <Empty v-else-if="!userProfile" :message="`User @${slug} not found.`" icon-name="mdi:account-off" />
+    <Empty v-else-if="!userProfile" :message="error ? `Could not load @${slug}. Please try again later.` : `User @${slug} not found.`" icon-name="mdi:account-off" />
 
     <div v-else-if="userProfile" class="flex w-full flex-1 flex-col items-center text-center" :style="backgroundStyle">
       <UserSupportBanner v-if="profilePreferences.supportBanner !== 'NONE'" :preferences="profilePreferences" />
@@ -96,10 +96,15 @@ async function handleClick(itemId: string) {
   await analyticsStore.recordItemClick(itemId)
 }
 
-await useAsyncData(() => `profile:${slug.value}`, () => userStore.getUserProfile(slug.value), { watch: [slug] })
+const { error } = await useAsyncData(() => `profile:${slug.value}`, () => userStore.getUserProfile(slug.value), { watch: [slug] })
+
+// Keep the real status on failures (e.g. 500), so crawlers don't take an existing profile as missing
+if (error.value) {
+  setResponseStatus(error.value.statusCode || 500)
+}
 
 useHead(() => {
-  const title = userProfile.value ? `@${userProfile.value.slug}` : "User not found"
+  const title = userProfile.value ? `@${userProfile.value.slug}` : error.value ? "Profile unavailable" : "User not found"
   const description = userProfile.value?.description?.trim() || `@${slug.value} profile on LinKiwi.`
   return {
     title,

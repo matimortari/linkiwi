@@ -1,8 +1,4 @@
 export default defineEventHandler(async (event) => {
-  // Rate limit: 300 requests per hour per IP
-  const ip = getRequestIP(event, { xForwardedFor: true }) || "unknown"
-  await enforceRateLimit(event, `profile:view:${ip}`, 300)
-
   const slug = getRouterParam(event, "slug")
   if (!slug) {
     throw createError({ statusCode: 400, statusMessage: "Slug is required" })
@@ -62,7 +58,7 @@ export default defineEventHandler(async (event) => {
 defineRouteMeta({
   openAPI: {
     summary: "Get user public profile",
-    description: "Returns a user's public profile, including visible and currently scheduled items. Cached with long TTL. Rate limited by IP.",
+    description: "Returns a user's public profile, including visible and currently scheduled items. Cached with long TTL.",
     tags: ["Profiles"],
     parameters: [
       { in: "path", name: "slug", required: true, schema: { type: "string" }, description: "User's unique slug" },
@@ -71,7 +67,6 @@ defineRouteMeta({
       200: { description: "Public profile with items, preferences, and banner" },
       400: { description: "Slug is required" },
       404: { description: "Profile not found" },
-      429: { description: "Rate limit exceeded" },
     },
   },
 })
