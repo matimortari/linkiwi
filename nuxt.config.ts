@@ -41,8 +41,9 @@ export default defineNuxtConfig({
   },
   devServer: { host: "0.0.0.0" },
   nitro: {
-    experimental: { tasks: true },
     scheduledTasks: { "*/15 * * * *": ["items:scheduled-delete"] },
+    devStorage: { data: { driver: "memory" } },
+    experimental: { tasks: true, openAPI: true },
   },
   vite: {
     server: {

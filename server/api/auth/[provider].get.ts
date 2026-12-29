@@ -81,3 +81,19 @@ export default defineEventHandler(async (event: H3Event) => {
     return redirectOAuthError(event as unknown as RequestEvent, `/sign-in?error=${provider}_oauth_failed`)
   }
 })
+
+defineRouteMeta({
+  openAPI: {
+    summary: "Sign in with OAuth",
+    description: "Starts the OAuth flow and also handles the provider's callback. Meant to be opened in a browser, since it responds with redirects.",
+    tags: ["Auth"],
+    parameters: [
+      { in: "path", name: "provider", required: true, schema: { type: "string", enum: ["google", "github"] }, description: "OAuth provider." },
+    ],
+    responses: {
+      302: { description: "Redirect to the provider, to the app after sign-in, or to /sign-in with an error" },
+      400: { description: "Unknown OAuth provider" },
+      429: { description: "Rate limit exceeded" },
+    },
+  },
+})
